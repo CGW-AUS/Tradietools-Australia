@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free, simple construction and tradie calculators for Australians. Calculate concrete, pipe weight, travel distance and more.">
+<title>TradieTools Australia | Free Construction Calculators</title>
+<style>
+:root{--navy:#102337;--blue:#183d59;--yellow:#ffc928;--ink:#172536;--muted:#637386;--bg:#f3f6f8;--line:#dce4ea;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:24px 20px 38px}
+.wrap{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-weight:900;font-size:1.25rem;letter-spacing:.2px}.brand span{color:var(--yellow)}
+.tag{font-size:.82rem;color:#d8e5ef}.hero{padding:35px 0 8px}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:0 0 12px;max-width:700px}.hero p{color:#d9e5ee;max-width:620px;margin:0;font-size:1.05rem}
+main{padding:28px 20px 55px}.notice{background:#fff8df;border:1px solid #f2df9a;border-radius:12px;padding:13px 16px;margin:0 0 22px;font-size:.9rem}
+.ad{border:1px dashed #b7c4cf;background:#eef2f5;color:#718091;border-radius:10px;text-align:center;padding:18px;margin:20px 0;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 4px 14px #1a344508}
+.card h2{font-size:1.18rem;margin:0 0 5px}.sub{color:var(--muted);font-size:.88rem;margin:0 0 17px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:.83rem;font-weight:700;margin-bottom:5px}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd6df;border-radius:8px;font-size:1rem;background:white;color:var(--ink)}
+button{margin-top:15px;background:var(--navy);color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:700;font-size:.95rem;cursor:pointer}
+button:hover{background:var(--blue)}.result{display:none;margin-top:15px;padding:13px;background:#edf6f1;border:1px solid #c9e5d4;border-radius:9px;font-weight:700;color:#174d32}
+.small{font-size:.78rem;color:var(--muted);font-weight:400;margin-top:4px}
+footer{background:var(--navy);color:#d8e5ef;padding:25px 20px;font-size:.84rem}footer a{color:var(--yellow)}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">🦺 TRADIE<span>TOOLS</span> AUSTRALIA</div><div class="tag">FREE • SIMPLE • BUILT FOR AUSTRALIA</div></div>
+ <section class="hero"><h1>Get the numbers right.<br>Get on with the job.</h1><p>Handy, free calculators for construction, site work and everyday measurements. No sign-up needed.</p></section>
+</div></header>
+<main class="wrap">
+ <div class="notice"><strong>Quick tip:</strong> Enter measurements in metres unless the calculator says otherwise. Results are estimates—always check engineering, site and manufacturer requirements before relying on them for safety-critical work.</div>
+ <div class="grid">
+  <section class="card">
+   <h2>Concrete volume</h2><p class="sub">Work out cubic metres for a rectangular slab or footing.</p>
+   <div class="fields">
+    <div class="field"><label for="cl">Length (m)</label><input id="cl" type="number" min="0" step="any" placeholder="e.g. 5"></div>
+    <div class="field"><label for="cw">Width (m)</label><input id="cw" type="number" min="0" step="any" placeholder="e.g. 2"></div>
+    <div class="field"><label for="cd">Depth (mm)</label><input id="cd" type="number" min="0" step="any" placeholder="e.g. 100"></div>
+   </div><button onclick="concrete()">Calculate concrete</button><div class="result" id="cr"></div>
+  </section>
+  <section class="card">
+   <h2>Hollow concrete pipe weight</h2><p class="sub">Estimate the concrete mass of a hollow cylindrical pipe.</p>
+   <div class="fields">
+    <div class="field"><label for="pl">Length (m)</label><input id="pl" type="number" min="0" step="any" placeholder="e.g. 5"></div>
+    <div class="field"><label for="po">Outside diameter (m)</label><input id="po" type="number" min="0" step="any" placeholder="e.g. 1.9"></div>
+    <div class="field"><label for="pi">Inside diameter (m)</label><input id="pi" type="number" min="0" step="any" placeholder="e.g. 1.5"></div>
+    <div class="field"><label for="pd">Concrete density (kg/m³)</label><input id="pd" type="number" min="0" step="any" value="2400"></div>
+   </div><button onclick="pipe()">Calculate pipe weight</button><div class="result" id="pr"></div>
+  </section>
+  <section class="card">
+   <h2>Travel distance</h2><p class="sub">Distance from speed multiplied by travel time.</p>
+   <div class="fields">
+    <div class="field"><label for="ts">Speed (km/h)</label><input id="ts" type="number" min="0" step="any" placeholder="e.g. 25"></div>
+    <div class="field"><label for="th">Time (hours)</label><input id="th" type="number" min="0" step="any" placeholder="e.g. 2.5"></div>
+   </div><button onclick="travel()">Calculate distance</button><div class="result" id="tr"></div>
+  </section>
+  <section class="card">
+   <h2>Lineal metres</h2><p class="sub">Convert repeated lengths into a total lineal measurement.</p>
+   <div class="fields">
+    <div class="field"><label for="lm">Length of each (m)</label><input id="lm" type="number" min="0" step="any" placeholder="e.g. 2.4"></div>
+    <div class="field"><label for="ln">Number of lengths</label><input id="ln" type="number" min="0" step="1" placeholder="e.g. 12"></div>
+   </div><button onclick="lineal()">Calculate total</button><div class="result" id="lr"></div>
+  </section>
+  <section class="card">
+   <h2>Rectangle area</h2><p class="sub">Calculate square metres for a floor, wall or work area.</p>
+   <div class="fields">
+    <div class="field"><label for="al">Length (m)</label><input id="al" type="number" min="0" step="any" placeholder="e.g. 6"></div>
+    <div class="field"><label for="aw">Width (m)</label><input id="aw" type="number" min="0" step="any" placeholder="e.g. 3.5"></div>
+   </div><button onclick="area()">Calculate area</button><div class="result" id="ar"></div>
+  </section>
+  <section class="card">
+   <h2>Convert millimetres and metres</h2><p class="sub">Quickly convert common site measurements.</p>
+   <div class="fields">
+    <div class="field"><label for="cv">Measurement</label><input id="cv" type="number" step="any" placeholder="e.g. 1250"></div>
+    <div class="field"><label for="ct">Convert from</label><select id="ct"><option value="mm">Millimetres (mm)</option><option value="m">Metres (m)</option></select></div>
+   </div><button onclick="convert()">Convert measurement</button><div class="result" id="cvr"></div>
+  </section>
+ </div>
+ <div class="ad">Advertisement space — connect an approved ad provider here if your site qualifies.</div>
+</main>
+<footer><div class="wrap"><strong>TradieTools Australia</strong><br>Free practical calculators for everyday measurements.<p>Calculations are general estimates only and are not engineering, lifting, structural or safety advice. Verify all results independently before use.</p><p>© <span id="year"></span> TradieTools Australia</p></div></footer>
+<script>
+const val=id=>Number(document.getElementById(id).value);
+const show=(id,msg)=>{let e=document.getElementById(id);e.style.display='block';e.textContent=msg};
+const valid=(...xs)=>xs.every(x=>Number.isFinite(x)&&x>0);
+function concrete(){let l=val('cl'),w=val('cw'),d=val('cd');if(!valid(l,w,d))return show('cr','Enter a value greater than zero in every field.');let m3=l*w*d/1000;show('cr',`Concrete volume: ${m3.toFixed(3)} m³`);}
+function pipe(){let l=val('pl'),o=val('po'),i=val('pi'),d=val('pd');if(!valid(l,o,i,d)||i>=o)return show('pr','Enter positive values and make sure the inside diameter is smaller than the outside diameter.');let v=Math.PI/4*(o*o-i*i)*l,kg=v*d;show('pr',`Concrete volume: ${v.toFixed(3)} m³ • Estimated mass: ${Math.round(kg).toLocaleString('en-AU')} kg (${(kg/1000).toFixed(2)} tonnes)`);}
+function travel(){let s=val('ts'),h=val('th');if(!valid(s,h))return show('tr','Enter a speed and time greater than zero.');show('tr',`Distance: ${(s*h).toFixed(2)} km`);}
+function lineal(){let l=val('lm'),n=val('ln');if(!valid(l,n)||!Number.isInteger(n))return show('lr','Enter a length and a whole number of lengths, both greater than zero.');show('lr',`Total: ${(l*n).toFixed(2)} lineal metres (lm)`);}
+function area(){let l=val('al'),w=val('aw');if(!valid(l,w))return show('ar','Enter a length and width greater than zero.');show('ar',`Area: ${(l*w).toFixed(2)} m²`);}
+function convert(){let x=val('cv');if(!Number.isFinite(x)||x<0)return show('cvr','Enter a valid measurement.');show('cvr',document.getElementById('ct').value==='mm'?`${x.toLocaleString('en-AU')} mm = ${(x/1000).toFixed(3)} m`:`${x.toLocaleString('en-AU')} m = ${(x*1000).toLocaleString('en-AU')} mm`);}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
